@@ -1,5 +1,35 @@
 export const devices = [
   {
+    title: 'Automated Cell Culturing Robot',
+    slug: 'cell-culturing-robot',
+    time: 'August 2026 - Present',
+    repositoryUrl: 'https://github.com/TianweiBao/intro2robo_final/tree/Alec_RGBTest',
+    description: 'The robot is a vision-guided automated-pipetting system that combines a Kinova robotic arm with a custom servo-driven micropipette. It uses an overhead RGB camera, HSV color segmentation, and ArUco markers to locate containers, while ROS coordinates arm motion and pipette actuation to align the tip with small tube openings.',
+    tasks: [
+      'Integrated a custom pipette mount and servo actuator with the Kinova arm to enable automated robotic pipetting',
+      'Calibrated the RGB camera and aligned camera, robot, and pipette-tip coordinate frames for accurate positioning.',
+      'Connected color segmentation and ArUco localization with ROS-based approach, alignment, and retraction movements.',
+      'Implemented ROS-based motion control for the Kinova arm, translating detected tube locations into robot coordinates and coordinating approach trajectories, precise pipette-tip alignment, and controlled retraction.'],
+    skills: ['ROS', 'Python', 'Computer Vision', 'Camera Calibration', 'Motion Planning', 'System Integration', 'Robotics', 'CAD', 'Arduino'],
+    images: ['images/cell-culturing-overhead-plan.png', 'images/cell-culturing-overhead-simulation.png'],
+    imageFit: 'contain',
+    imageAlts: ['Overhead camera view with the selected tube opening and planned robot hover position marked', 'Simulated overhead view of the robotic pipette, colored tube rack, and ArUco workspace marker'],
+    videos: [
+      {
+        src: 'videos/cell-culturing-simulation.mp4',
+        title: 'Robotic Pipetting Simulation',
+        description: 'Simulation of the robotic pipette workflow. Physical liquid-transfer integration and validation are ongoing.',
+        poster: 'images/cell-culturing-overhead-simulation.png',
+      },
+      {
+        src: 'videos/kinova-pipette-robot.mp4',
+        title: 'Kinova Pipette Robot Demonstration',
+        description: 'Kinova robotic arm and pipette prototype demonstration. Plays at 2\u00d7 speed.',
+        playbackRate: 2,
+      },
+    ],
+  },
+  {
     title: 'Duke Design Health',
     slug: 'duke-design-health',
     time: 'August 2025 - Present',

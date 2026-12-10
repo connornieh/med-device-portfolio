@@ -42,6 +42,11 @@ function resumeTimer() {
   }
 }
 
+function setVideoPlaybackRate(event, playbackRate = 1) {
+  event.currentTarget.defaultPlaybackRate = playbackRate
+  event.currentTarget.playbackRate = playbackRate
+}
+
 onMounted(() => { if (images.value.length > 1) timer = setInterval(next, 5000) })
 onUnmounted(() => clearInterval(timer))
 
@@ -53,9 +58,9 @@ onUnmounted(() => clearInterval(timer))
       <div class="overview-card d-flex w-100 border rounded-4 shadow-sm p-3 gap-3">
         <div class="image d-flex align-items-center justify-content-center">
           <div v-if="hasImages" class="rounded-3 border ratio ratio-4x3 overflow-hidden" @mouseenter="pauseTimer" @mouseleave="resumeTimer">
-            <img :src="base + images[current]" class="w-100 h-100 object-fit-cover bg-white" />
+            <img :src="base + images[current]" :alt="item.imageAlts?.[current] ?? item.title" class="w-100 h-100 bg-white" :class="item.imageFit === 'contain' ? 'object-fit-contain' : 'object-fit-cover'" />
             <div v-if="images.length > 1" class="d-flex align-items-end justify-content-center">
-              <div class="d-flex p-4 gap-2">
+              <div class="d-flex gap-2" :class="item.imageFit === 'contain' ? 'p-1' : 'p-4'">
                 <button
                   v-for="(image, index) in images"
                   :key="index"
@@ -81,6 +86,10 @@ onUnmounted(() => clearInterval(timer))
           <p class="text fw-light dark" style="text-align: justify;">
             &nbsp;&nbsp;&nbsp;&nbsp;{{ item.description }}
           </p>
+          <a v-if="item.repositoryUrl" :href="item.repositoryUrl" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center gap-2 text-decoration-none border rounded-4 py-2 px-4 shadow-sm dark mt-3">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            View on GitHub
+          </a>
         </div>
       </div>
       <div class="d-flex flex-column flex-lg-row gap-3 w-100">
@@ -96,6 +105,14 @@ onUnmounted(() => clearInterval(timer))
             <li v-for="skill in item.skills" :key="skill" class="mx-0 my-2 fw-light">{{ skill }}</li>
           </ul>
         </div>
+      </div>
+      <div v-for="video in item.videos ?? []" :key="video.src" class="w-100 rounded-4 shadow-sm p-3 border">
+        <h4 class="dark fw-light mb-3">{{ video.title }}</h4>
+        <video class="project-video w-100 rounded-3 border bg-dark" controls playsinline preload="metadata" :poster="video.poster ? base + video.poster : undefined" :aria-label="video.title" @loadedmetadata="setVideoPlaybackRate($event, video.playbackRate)">
+          <source :src="base + video.src" type="video/mp4" />
+          Your browser does not support embedded video. <a :href="base + video.src">Download the video</a>.
+        </video>
+        <p v-if="video.description" class="dark fw-light mt-2">{{ video.description }}</p>
       </div>
     </div>
     <div v-else>
@@ -119,6 +136,11 @@ onUnmounted(() => clearInterval(timer))
 
   .full {
     width: 100%;
+  }
+
+  .project-video {
+    display: block;
+    max-height: 36rem;
   }
 
   li::marker { 

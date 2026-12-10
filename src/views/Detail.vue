@@ -53,60 +53,67 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <main class="flex-fill d-flex flex-column align-items-center py-3 mx-3 border-bottom">
-    <div v-if="item" class="item d-flex flex-column align-items-center gap-3">
-      <div class="overview-card d-flex w-100 border rounded-4 shadow-sm p-3 gap-3">
-        <div class="image d-flex align-items-center justify-content-center">
-          <div v-if="hasImages" class="rounded-3 border ratio ratio-4x3 overflow-hidden" @mouseenter="pauseTimer" @mouseleave="resumeTimer">
+  <main class="detail-page flex-fill border-bottom">
+    <div v-if="item" class="item page-shell">
+      <div class="overview-card detail-card border rounded-4 shadow-sm" :class="{ 'has-images': hasImages }">
+        <div v-if="hasImages" class="image" @mouseenter="pauseTimer" @mouseleave="resumeTimer" @focusin="pauseTimer" @focusout="resumeTimer">
+          <div class="gallery-frame rounded-3 border ratio ratio-4x3 overflow-hidden">
             <img :src="base + images[current]" :alt="item.imageAlts?.[current] ?? item.title" class="w-100 h-100 bg-white" :class="item.imageFit === 'contain' ? 'object-fit-contain' : 'object-fit-cover'" />
-            <div v-if="images.length > 1" class="d-flex align-items-end justify-content-center">
-              <div class="d-flex gap-2" :class="item.imageFit === 'contain' ? 'p-1' : 'p-4'">
-                <button
-                  v-for="(image, index) in images"
-                  :key="index"
-                  @click="current = index"
-                  class="indicator"
-                  :class="{ active: current === index }"
-                ></button>
-              </div>
-            </div>
-            <div v-if="images.length > 1" class="d-flex justify-content-between">
-              <button @click="prev" class="p-3 bg-transparent border-0">
-                <i class="bi bi-chevron-left fs-2 medium"></i>
+            <div v-if="images.length > 1" class="gallery-navigation">
+              <button type="button" @click="prev" class="gallery-arrow" aria-label="Previous image">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
               </button>
-              <button @click="next" class="p-3 bg-transparent border-0">
-                <i class="bi bi-chevron-right fs-2 medium"></i>
+              <button type="button" @click="next" class="gallery-arrow" aria-label="Next image">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
+          <div v-if="images.length > 1" class="gallery-indicators" role="group" aria-label="Project images">
+            <button
+              v-for="(image, index) in images"
+              :key="image"
+              type="button"
+              @click="current = index"
+              class="indicator"
+              :class="{ active: current === index }"
+              :aria-label="`Show image ${index + 1}`"
+              :aria-pressed="current === index"
+            ></button>
+          </div>
         </div>
-        <div class="info p-2" :class="hasImages ? 'half' : 'full'"> 
+        <div class="info">
           <h4 class="dark fw-light">{{ item.title }}</h4>
           <p class="mb-3 light fw-light">{{ item.time }}</p>
-          <p class="text fw-light dark" style="text-align: justify;">
-            &nbsp;&nbsp;&nbsp;&nbsp;{{ item.description }}
+          <p class="text fw-light dark">
+            {{ item.description }}
           </p>
           <a v-if="item.repositoryUrl" :href="item.repositoryUrl" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center gap-2 text-decoration-none border rounded-4 py-2 px-4 shadow-sm dark mt-3">
             <i class="bi bi-github" aria-hidden="true"></i>
             View on GitHub
           </a>
+          <div v-if="item.publications?.length" class="publication-links">
+            <a v-for="publication in item.publications" :key="publication.url" :href="publication.url" :title="publication.title" :aria-label="`${publication.label}: ${publication.title}`" target="_blank" rel="noopener noreferrer" class="publication-link d-inline-flex align-items-center gap-2 text-decoration-none border rounded-4 py-2 px-4 shadow-sm dark">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              {{ publication.label }}
+            </a>
+          </div>
         </div>
       </div>
-      <div class="d-flex flex-column flex-lg-row gap-3 w-100">
-        <div class="w-100 w-lg-50 rounded-4 shadow-sm p-3 border">
+      <div class="details-grid">
+        <div class="detail-card rounded-4 shadow-sm border">
           <h4 class="dark fw-light mb-3">Tasks</h4>
           <ul class="m-0 ps-3">
             <li v-for="task in item.tasks" :key="task" class="mx-0 my-2 fw-light">{{ task }}</li>
           </ul>
         </div>
-        <div class="w-100 w-lg-50 rounded-4 shadow-sm p-3 border">
+        <div class="detail-card rounded-4 shadow-sm border">
           <h4 class="dark fw-light mb-3">Skills</h4>
           <ul class="m-0 ps-3">
             <li v-for="skill in item.skills" :key="skill" class="mx-0 my-2 fw-light">{{ skill }}</li>
           </ul>
         </div>
       </div>
-      <div v-for="video in item.videos ?? []" :key="video.src" class="w-100 rounded-4 shadow-sm p-3 border">
+      <div v-for="video in item.videos ?? []" :key="video.src" class="detail-card rounded-4 shadow-sm border">
         <h4 class="dark fw-light mb-3">{{ video.title }}</h4>
         <video class="project-video w-100 rounded-3 border bg-dark" controls playsinline preload="metadata" :poster="video.poster ? base + video.poster : undefined" :aria-label="video.title" @loadedmetadata="setVideoPlaybackRate($event, video.playbackRate)">
           <source :src="base + video.src" type="video/mp4" />
@@ -115,27 +122,93 @@ onUnmounted(() => clearInterval(timer))
         <p v-if="video.description" class="dark fw-light mt-2">{{ video.description }}</p>
       </div>
     </div>
-    <div v-else>
+    <div v-else class="page-shell">
       <h3>Not Found</h3>
     </div>
   </main>
 </template>
 
 <style scoped>
-  .item {
-    width: 60rem;
+  .detail-page {
+    padding-block: clamp(1rem, 3vw, 2rem);
   }
 
-  .image {
-    width: 50%;
+  .item,
+  .details-grid {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
   }
 
-  .half {
-    width: 50%;
+  .detail-card {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
   }
 
-  .full {
-    width: 100%;
+  .overview-card {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .image,
+  .info {
+    min-width: 0;
+  }
+
+  .info h4 {
+    margin-bottom: 0.5rem;
+  }
+
+  .info > a {
+    min-height: 2.75rem;
+  }
+
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .publication-link {
+    min-height: 2.75rem;
+    max-width: 100%;
+  }
+
+  .text,
+  .detail-card li,
+  .detail-card p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .gallery-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem;
+    pointer-events: none;
+  }
+
+  .gallery-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba(68, 68, 68, 0.15);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #444;
+    pointer-events: auto;
+  }
+
+  .gallery-indicators {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-top: 0.25rem;
   }
 
   .project-video {
@@ -143,47 +216,51 @@ onUnmounted(() => clearInterval(timer))
     max-height: 36rem;
   }
 
-  li::marker { 
+  li::marker {
     font-size: 0.75rem; 
   }
 
   .indicator {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .indicator::after {
+    content: '';
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
     border: 1px solid #777;
     background-color: #FFF;
-    cursor: pointer;
     transition: background-color 0.3s ease;
   }
-  
-  .indicator.active {
+
+  .indicator.active::after {
     background-color: #777;
-    border: 1px solid #FFF;
   }
 
-  @media (min-width: 1200px) {
-    .item {
-      width: 70rem;
+  .indicator:focus-visible,
+  .gallery-arrow:focus-visible {
+    outline: 2px solid #444;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 48rem) {
+    .details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 1000px) {
-    .item {
-      width: 100%;
-    }
-
-    .overview-card {
-      flex-direction: column;
-    }
-
-    .image {
-      width: 100%;
-    }
-
-    .info {
-      padding: 1rem 0 0 0;
-      width: 100%;
+  @media (min-width: 62rem) {
+    .overview-card.has-images {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

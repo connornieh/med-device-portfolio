@@ -2,18 +2,18 @@ export const devices = [
   {
     title: 'Automated Cell Culturing Robot',
     slug: 'cell-culturing-robot',
-    time: 'August 2026 - Present',
+    time: 'August 2026 - December 2026',
     repositoryUrl: 'https://github.com/TianweiBao/intro2robo_final/tree/Alec_RGBTest',
-    description: 'The robot is a vision-guided automated-pipetting system that combines a Kinova robotic arm with a custom servo-driven micropipette. It uses an overhead RGB camera, HSV color segmentation, and ArUco markers to locate containers, while ROS coordinates arm motion and pipette actuation to align the tip with small tube openings.',
+    description: 'The robot is a vision-guided automated-pipetting system that combines a Kinova robotic arm with a custom servo-driven micropipette. It uses an overhead RGB camera, HSV color segmentation, and ArUco markers to locate containers, while ROS2 coordinates arm motion and pipette actuation to align the tip with small tube openings. The integrated system enables automated liquid transfer and can be adapted for cell culturing, reducing human error and improving reproducibility in laboratory workflows.',
     tasks: [
       'Integrated a custom pipette mount and servo actuator with the Kinova arm to enable automated robotic pipetting',
       'Calibrated the RGB camera and aligned camera, robot, and pipette-tip coordinate frames for accurate positioning.',
       'Connected color segmentation and ArUco localization with ROS-based approach, alignment, and retraction movements.',
-      'Implemented ROS-based motion control for the Kinova arm, translating detected tube locations into robot coordinates and coordinating approach trajectories, precise pipette-tip alignment, and controlled retraction.'],
-    skills: ['ROS', 'Python', 'Computer Vision', 'Camera Calibration', 'Motion Planning', 'System Integration', 'Robotics', 'CAD', 'Arduino'],
-    images: ['images/cell-culturing-overhead-plan.png', 'images/cell-culturing-overhead-simulation.png'],
+      'Implemented ROS2-based motion control for the Kinova arm, translating detected tube locations into robot coordinates and coordinating approach trajectories, precise pipette-tip alignment, and controlled retraction.'],
+    skills: ['ROS2', 'Python', 'Computer Vision', 'Camera Calibration', 'Motion Planning', 'System Integration', 'Robotics', 'CAD', 'Arduino'],
+    images: ['images/cell-culturing-overview.png', 'images/cell-culturing-pipette-robot.jpg', 'images/cell-culturing-overhead-plan.png', 'images/cell-culturing-overhead-simulation.png'],
     imageFit: 'contain',
-    imageAlts: ['Overhead camera view with the selected tube opening and planned robot hover position marked', 'Simulated overhead view of the robotic pipette, colored tube rack, and ArUco workspace marker'],
+    imageAlts: ['Simulated overview of the Kinova robotic pipette, colored tube rack, and ArUco workspace marker', 'Kinova robotic arm holding the custom pipette above a colored tube rack in the laboratory', 'Overhead camera view with the selected tube opening and planned robot hover position marked', 'Simulated overhead view of the robotic pipette, colored tube rack, and ArUco workspace marker'],
     videos: [
       {
         src: 'videos/cell-culturing-simulation.mp4',
@@ -40,14 +40,14 @@ export const devices = [
       'Design and prototype a functional medical device',
       'Create a business plan for the device, taking into account regulatory and manufacturing processes',
     ],
-    skills: ['User-Needs Identification', 'Ethnographic Research', 'Fusion360 CAD', 'Medical Device Prototyping', 'Root-Cause Analysis', 'Team Collaboration'],
+    skills: ['User-Needs Identification', 'Design for Manufacturing','Ethnographic Research', 'Fusion360 CAD', 'Medical Device Prototyping', 'Root-Cause Analysis', 'Team Collaboration'],
     images: ['images/design-health.jpg'],
   },
   {
     title: 'Interferometric Chamber (InCh)',
     slug: 'inch',
     description: 'Working for the Biomedical Interferometry Optical and Spectroscopy Lab at Duke University, I have been tasked with transforming a novel quantitative phase imaging system into a low-cost diagnostic tool. This hematological device utilizes a novel interferometric chamber, which enables the visualization of sickle cell disease morphology and and quantitication of red blood cell biophysical parameters. This label-free flow cytometry system enables high-throughput diagnostics in low-resource healthcare settings. My main tasks involve microfluidic fabrication, flow cytometry imaging, and quantitative phase image processing.',
-    time: 'September 2025 - Present',
+    time: 'September 2025 - December 2026',
     tasks: [
       'Fabricate microfluidic chips in a clean room',
       'Create a reproducible and reliable manufacturing protocol',
@@ -56,7 +56,15 @@ export const devices = [
       'Design and construct an instrument with structural and optical integrity',
     ],
     skills: ['Microfluidic Chip Fabrication', 'Solidworks', 'Opto-Mechanical Prototyping', 'Flow Cytometry', 'Quantitative Phase Imaging', 'Phase Data Processing'],
-    images: ['images/inch1.png', 'images/inch2.png'],
+    images: ['images/inch1.png', 'images/inch2.png', 'images/bios-poster.png'],
+    imageAlts: ['Interferometric Chamber imaging instrument prototype', 'Optical schematic of the Interferometric Chamber system and digital camera', 'BIOS Lab poster on high-throughput quantitative phase imaging of sickle cell disease using a portable compact system'],
+    publications: [
+      {
+        title: 'High-Throughput Quantitative Phase Imaging of Sickle Cell Disease Utilizing a Portable, Compact System',
+        url: 'https://opg.optica.org/abstract.cfm?uri=Microscopy-2026-JM4A.43',
+        label: 'View Optica Abstract',
+      },
+    ],
   },
     {
     title: 'Parkinson Pen',
@@ -135,7 +143,7 @@ export const research = [
   {
     title: 'Biomedical Interferometry Optical and Spectroscopy Lab',
     slug: 'bios-lab',
-    time: 'September 2025 - Present',
+    time: 'September 2025 - December 2026',
     description: 'As a graduate research assistant in the Biomedical Interferometry Optical and Spectroscopy Lab at Duke University, I work on developing holographic cytometry, a label-free imaging platform for high-throughput single-cell analysis. I help acquire and process quantitative phase data from flow cytometry experiments, ensuring accurate measurement of cellular morphological and biophysical features. I also contribute to computational pipelines that extract optical metrics and support machine-learning–based cell classification. Through this work, I’ve built experience in optical imaging, microfluidics, and quantitative data analysis for biomedical diagnostics.',
     tasks: [
       'Microfluidic fabrication of novel flow cytometry chips in a clean room',
@@ -144,7 +152,15 @@ export const research = [
       'Developing and validating a low-cost tool for hematological diagnostics',
     ],
     skills: ['Microfluidic Chip Fabrication', 'Flow Cytometry', 'Quantitative Phase Imaging', 'Python', 'Phase Data Processing', 'Interdisciplinary Research'],
-    images: ['images/BIOS.jpg'],
+    images: ['images/bios-optica.jpg', 'images/bios-poster.png', 'images/BIOS.jpg'],
+    imageAlts: ['Connor Nieh beside the BIOS Lab poster on high-throughput quantitative phase imaging', 'BIOS Lab poster on high-throughput quantitative phase imaging of sickle cell disease using a portable compact system', 'Biomedical Interferometry Optical and Spectroscopy Lab logo'],
+    publications: [
+      {
+        title: 'High-Throughput Quantitative Phase Imaging of Sickle Cell Disease Utilizing a Portable, Compact System',
+        url: 'https://opg.optica.org/abstract.cfm?uri=Microscopy-2026-JM4A.43',
+        label: 'View Optica Abstract',
+      },
+    ],
   },
   {
     title: 'Tissue Injury and Mortality Engineering Lab',
@@ -160,6 +176,13 @@ export const research = [
     ],
     skills: ['Mammalian Cell Culture', 'MATLAB', 'Confocal Microscopy', 'Fluorescence Microscopy', 'DNA Isolation', 'Data Visualization', 'Statistical Analysis', 'Experimental Planning', 'Research Presentation', 'Team Collaboration'],
     images: ['images/TIME-pres.jpg', 'images/TIME-poster.jpg'],
+    publications: [
+      {
+        title: 'Mitochondrial Abundant Heat Soluble (MAHS) Protein Expression Modulates Metabolic Dynamics in Human Adipose-Derived Stem Cells',
+        url: 'https://www.mdpi.com/1422-0067/27/14/6289',
+        label: 'Read Journal Article',
+      },
+    ],
   },
   {
     title: 'Terasaki Institute for Biomedical Innovation',

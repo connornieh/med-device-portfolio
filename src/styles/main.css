@@ -22,8 +22,32 @@ p, h1, h2, h3, h4, h5, h6 {
   color: #AAAAAA;
 }
 
+:root {
+  --page-max-width: 70rem;
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  --nav-height: 5rem;
+  --section-gap: clamp(2.5rem, 5vw, 4rem);
+}
+
 html {
   overflow-y: scroll;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+}
+
+body, #app {
+  min-width: 0;
+}
+
+.page-shell {
+  width: min(var(--page-max-width), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --nav-height: 4.5rem;
+  }
 }
 
 /* Prevent content shift when modal opens */

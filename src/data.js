@@ -18,7 +18,7 @@ export const devices = [
       {
         src: 'videos/cell-culturing-simulation.mp4',
         title: 'Robotic Pipetting Simulation',
-        description: 'Simulation of the robotic pipette workflow. Physical liquid-transfer integration and validation are ongoing.',
+        description: 'Simulation of the robotic pipette workflow.',
         poster: 'images/cell-culturing-overhead-simulation.png',
       },
       {
@@ -38,7 +38,7 @@ export const devices = [
       'Identify user needs for an impactful medical device by shadowing and interviewing cardiothoracic surgeons and clinicians',
       'Address innovation targets using MECE analysis and competitive landscaping',
       'Design and prototype a functional medical device',
-      'Create a business plan for the device, taking into account regulatory and manufacturing processes',
+      'Helped develop a business model, regulatory strategy, manufacturing plan, reimbusement proposal, and clinical validation plan for the device',
     ],
     skills: ['User-Needs Identification', 'Design for Manufacturing','Ethnographic Research', 'Fusion360 CAD', 'Medical Device Prototyping', 'Root-Cause Analysis', 'Team Collaboration'],
     images: ['images/design-health.jpg'],

@@ -24,8 +24,7 @@ export const devices = [
       {
         src: 'videos/kinova-pipette-robot.mp4',
         title: 'Kinova Pipette Robot Demonstration',
-        description: 'Kinova robotic arm and pipette prototype demonstration. Plays at 2\u00d7 speed.',
-        playbackRate: 2,
+        description: 'Kinova robotic arm and pipette prototype demonstration.',
       },
     ],
   },
